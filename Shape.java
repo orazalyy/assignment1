@@ -1,24 +1,25 @@
+import java.util.ArrayList;
 public class Shape {
-    Point[] arr = new Point[100];
-    int count = 0;
+    //Point[] arr = new Point[100];
+    private ArrayList<Point> points = new ArrayList<>();
+
     void addPoint(Point point){
-        arr[count] = point;
-        count ++;
+        points.add(point);
     }
 
     double getPerimeter(){
         double res = 0.0;
-        for (int i = 0; i < count; i++) {
-            Point next = arr[(i + 1) % count];
-            res += arr[i].Distance(next);
+        for (int i = 0; i < points.size(); i++) {
+            Point next = points.get((i + 1) % points.size());
+            res += points.get(i).Distance(next);
         }
         return res;
     }
-    double MaxLen(){
+    double MaxLen() {
         double res = 0.0;
-        for (int i = 0; i < count; i++) {
-            Point next = arr[(i + 1) % count];
-            double d = arr[i].Distance(next);
+        for (int i = 0; i < points.size(); i++) {
+            Point next = points.get((i + 1) % points.size());
+            double d = points.get(i).Distance(next);
             if (d > res) {
                 res = d;
             }
@@ -26,8 +27,8 @@ public class Shape {
         return res;
     }
 
-    double Avg(){
-        return getPerimeter() / count;
+    double Avg() {
+        return getPerimeter() / points.size();
     }
 
 
